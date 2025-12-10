@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --font-playfair: var(--font-playfair);
+  --font-courier: var(--font-courier);
+  --font-cinzel: var(--font-cinzel);
+  
+  --color-ink-black: #1a1a1a;
+  --color-paper-light: #f4e4bc;
+  --color-paper-dark: #d4c5a0;
+  --color-leather: #5c4033;
+  --color-rust: #8b3a3a;
+  --color-gold: #c5a059;
+  --color-charcoal: #36454f;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --ink-black: #1a1a1a;
+  --paper-light: #f4e4bc;
+  --paper-dark: #d4c5a0;
+  --leather: #5c4033;
+  --rust: #8b3a3a;
+  --gold: #c5a059;
+  --charcoal: #36454f;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ink-black);
+  color: var(--paper-light);
+  font-family: var(--font-courier);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cinzel);
+  text-transform: uppercase;
+  color: var(--paper-light);
+}
+
+/* Vintage Textures */
+.bg-paper {
+  background-color: var(--paper-light);
+  background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+.bg-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 120%);
+}
+
+.text-gold-glow {
+  color: var(--gold);
+  text-shadow: 0 0 2px rgba(197, 160, 89, 0.5);
+}
+
+.border-vintage {
+  border: 2px solid var(--gold);
+  border-radius: 2px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.backface-visible {
+  backface-visibility: visible;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-left: 1px solid var(--gold);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--leather);
+  border: 1px solid var(--gold);
 }
